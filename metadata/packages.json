@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T20:09:15Z",
+  "generated_at": "2026-12-25T20:14:29Z",
   "packages": {
     "spinip": {
       "build_repo": "x-cmd-pkgbuild/spinip",
