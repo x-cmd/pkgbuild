@@ -155,8 +155,9 @@ def merge_artifacts(facts, org):
                 src = by_file.get(a["file"])
                 if not src:
                     continue
+                # 格式/架构/来源取自 artifacts.json（工厂自己写的）
                 # **哈希以 release 里的为准**（客户端核对的就是那个文件）
-                # artifacts.json 记的是**没签的**构建产物 ⇒ 两者不同（签名改了字节）
+                # ⇒ artifacts.json 记的是**没签的**构建产物，两者不同（签名改了字节）
                 a["format"] = src.get("format", a["format"])
                 a["arch"] = src.get("arch", a["arch"])
                 a["tree"] = src.get("tree")
@@ -186,6 +187,27 @@ def main():
             facts.update(scanned)
             print(f"  {name}: {len(scanned[name]['releases'])} 个 release")
     facts = merge_artifacts(facts, args.org)
+
+    # 事实里的 sha256 = **release 里那个文件**的哈希（客户端核对的就是它）
+    # ⇒ 下载算一遍（artifacts.json 记的是没签的构建产物，签名改了字节）
+    import hashlib
+    import urllib.request
+    for pkg, p in facts.get("packages", {}).items():
+        for rel in p.get("releases", []):
+            for a in rel.get("assets", []):
+                if a.get("sha256"):
+                    continue
+                url = a.get("download")
+                if not url:
+                    continue
+                try:
+                    with urllib.request.urlopen(url, timeout=300) as r:
+                        h = hashlib.sha256()
+                        for chunk in iter(lambda: r.read(1 << 20), b""):
+                            h.update(chunk)
+                    a["sha256"] = h.hexdigest()
+                except Exception as e:
+                    print(f"  ! 算不出 {pkg}/{a['file']} 的哈希：{e}", file=sys.stderr)
 
     doc = {
         "schema": SCHEMA,
