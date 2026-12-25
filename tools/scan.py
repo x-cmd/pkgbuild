@@ -192,7 +192,7 @@ def main():
     # ⇒ 下载算一遍（artifacts.json 记的是没签的构建产物，签名改了字节）
     import hashlib
     import urllib.request
-    for pkg, p in facts.get("packages", {}).items():
+    for pkg, p in facts.items():          # facts 就是「包名 → 信息」这一层
         for rel in p.get("releases", []):
             for a in rel.get("assets", []):
                 if a.get("sha256"):
