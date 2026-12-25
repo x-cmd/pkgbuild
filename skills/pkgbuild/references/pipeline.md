@@ -46,9 +46,13 @@
 signer 签完，把**签好的那一份**传回它的来源 release：
 
 ```
-工厂的包 → 签 → <base>.x-cmd-signed.<ext> → 传回工厂 release（用 App 令牌）
-本仓的历史包 → 签 → 同样命名 → 传回本仓 release（同 org，GITHUB_TOKEN 就够）
+rpm   （签名在包里面）→ 签好的另存 <base>.x-cmd-signed.rpm → 传回工厂 release
+pacman（分离签名）      → 包**不改名**，签名是 <包名>.sig → 传回工厂 release
+deb / apk / conda       → 不签包（客户端只验索引）
 ```
+
+跨 org 的传回用 App 令牌（PKG_PUBLISH_SIGNER）；本仓的历史包传回本仓 release
+（同 org，GITHUB_TOKEN 就够）。
 
 跨 org 用 GitHub App（`PKG_PUBLISH_SIGNER`）：私钥签 JWT → 换 installation token。
 **自己实现，不用第三方 action**（`tools/app-token.sh`）—— 沿用各仓「零 uses」的规矩。
@@ -71,7 +75,7 @@ signer 签完，把**签好的那一份**传回它的来源 release：
 
 每个生态仓拿事实里**属于自己格式**的那些，做四件事：
 
-1. 取包（按 `download` 与 `sha256` 核对）；
+1. 取包（按 `download` 与 `sha256` 核对；**大小先对**，截断的下载要重下）；
 2. 签（该签包就签包 —— 见 [signing-layers.md](signing-layers.md)）；
 3. 建索引（自己的格式：apt 的 Packages / dnf 的 repodata / apk 的 v3 索引 /
    pacman 的 db / conda 的 repodata）+ 签 metadata；
@@ -100,3 +104,28 @@ signer 签完，把**签好的那一份**传回它的来源 release：
 
 实测三个缺陷分别落在后两处：rpm 的索引从没更新过（`cp -r` 进了子目录）、
 apk 的映射表写完没 commit、apk 映射表的键带了 `.apk` 后缀。
+
+
+## 加一个包要改哪儿
+
+**生态仓：一个字都不用改。**
+
+| 要做的事 | 在哪 |
+|---|---|
+| 造包 | 新建 `x-cmd-pkgbuild/<pkg>`（抄 `templates/eco-repo/` 或用 `make-factory.py`）|
+| 登记事实 | 中转层扫到就有了（`tools/scan.py`）|
+| 收录 | signer 按事实循环 ⇒ 自动 |
+
+**要改的只有工厂自己**（清单、断言、上游地址）。
+
+## 踩过的坑（试点时抓到的）
+
+| 坑 | 症状 | 解法 |
+|---|---|---|
+| 产物 600 且属主 root | runner 读不了、改不了权限 | **在容器里 chmod** |
+| 表达式里塞命令替换 | workflow 判为非法 | 先算好，写进 `$GITHUB_OUTPUT` |
+| 下载被截断 | sha256 对不上 | 先对大小，不对就重下 |
+| raw 的 CDN 缓存 | 拿到旧事实 | URL 加时间戳 |
+| release 同名资产 | 传不上去 | 先删同名的 |
+| 传目录 | "is a directory" | 只传文件 |
+| 私钥搬不动 | 签不了包 | 签名在有钥匙的仓；跨 org 用 App |
