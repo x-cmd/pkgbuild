@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T12:09:12Z",
+  "generated_at": "2026-12-25T20:09:15Z",
   "packages": {
     "spinip": {
       "build_repo": "x-cmd-pkgbuild/spinip",
@@ -134,6 +134,290 @@
           "_assets_json": [
             {
               "url": "https://api.github.com/repos/x-cmd-pkgbuild/spinip/releases/assets/940426749"
+            }
+          ]
+        }
+      ]
+    },
+    "token-actuary": {
+      "build_repo": "x-cmd-pkgbuild/token-actuary",
+      "releases": [
+        {
+          "version": "0.1.2",
+          "tag": "token-actuary-0.1.2",
+          "published_at": "2026-12-25T19:52:50Z",
+          "assets": [
+            {
+              "file": "linux-64-token-actuary-0.1.2-0.conda",
+              "format": "conda",
+              "arch": "linux-64",
+              "sha256": "6dabe6d21dd34d640655147c388527c7d33d35fbf45a128d0c2cbb45cd361667",
+              "size": 4043173,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/linux-64-token-actuary-0.1.2-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "linux-aarch64-token-actuary-0.1.2-0.conda",
+              "format": "conda",
+              "arch": "linux-aarch64",
+              "sha256": "dfcd43f1b46cfb4b43871c56f8d7a8c382f984b132fe70f79aed7720b18389fe",
+              "size": 3915900,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/linux-aarch64-token-actuary-0.1.2-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "osx-64-token-actuary-0.1.2-0.conda",
+              "format": "conda",
+              "arch": "osx-64",
+              "sha256": "5f8db047b23ddadc160045e85e780a17c843b0dd049cdebc52997b0ae48e5fdd",
+              "size": 3920599,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/osx-64-token-actuary-0.1.2-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "osx-arm64-token-actuary-0.1.2-0.conda",
+              "format": "conda",
+              "arch": "osx-arm64",
+              "sha256": "ced4542bc9740a5f01fac9c80af6a767045664405aee494447c93f956700989e",
+              "size": 3814387,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/osx-arm64-token-actuary-0.1.2-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "token-actuary-0.1.2-1-x86_64.pkg.tar.zst",
+              "format": "pacman",
+              "arch": "x86_64",
+              "sha256": "a69afeb335b52c9ae27fdd3d5a3ba17e0373abe476bef38023c157e0975ddbac",
+              "size": 5238100,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary-0.1.2-1-x86_64.pkg.tar.zst",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "token-actuary-0.1.2-1.aarch64.rpm",
+              "format": "rpm",
+              "arch": "aarch64",
+              "sha256": "5a56178131be4170b336ee575f9552a440c324cb903913cf0c481c00b35a3ae3",
+              "size": 3914241,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary-0.1.2-1.aarch64.rpm",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "token-actuary-0.1.2-1.x86_64.rpm",
+              "format": "rpm",
+              "arch": "x86_64",
+              "sha256": "f03a32b13f0e457c560ca4335dfeddb9443ea458c2b0b807df40414be4b9d584",
+              "size": 4042869,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary-0.1.2-1.x86_64.rpm",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "token-actuary-0.1.2-r0-aarch64.apk",
+              "format": "apk",
+              "arch": "aarch64",
+              "sha256": "4d9fe7f742c33d0d0b1c1b997ed0c7442c852a72b749ea0965378e5c9f0eeb0a",
+              "size": 5371157,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary-0.1.2-r0-aarch64.apk",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "token-actuary-0.1.2-r0-x86_64.apk",
+              "format": "apk",
+              "arch": "x86_64",
+              "sha256": "9433ab16a0d40ad0a73ef8b4ab66877358c59a46628f31c75727171ede9f1158",
+              "size": 5521206,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary-0.1.2-r0-x86_64.apk",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "token-actuary_0.1.2_amd64.deb",
+              "format": "deb",
+              "arch": "amd64",
+              "sha256": "580b07e34d8b9cc99f3740bb23f8b0d3918a5ce7fc987444b8cdacdfce364a7e",
+              "size": 3581384,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary_0.1.2_amd64.deb",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "token-actuary_0.1.2_arm64.deb",
+              "format": "deb",
+              "arch": "arm64",
+              "sha256": "4a17981e3a8c4beb12b8414f426ca739eddca489d12fe22c323251fb7933b589",
+              "size": 3382836,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary_0.1.2_arm64.deb",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "win-64-token-actuary-0.1.2-0.conda",
+              "format": "conda",
+              "arch": "win-64",
+              "sha256": "e282860c5bce90553d1c5171733b4c8bbe1e4cf110871d37fded716ea3061b77",
+              "size": 3961432,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/win-64-token-actuary-0.1.2-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "win-arm64-token-actuary-0.1.2-0.conda",
+              "format": "conda",
+              "arch": "win-arm64",
+              "sha256": "09130d581f49717042a1eeebed9b5eda22c491461c5d8617e8d7916dee9d762c",
+              "size": 3816601,
+              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/win-arm64-token-actuary-0.1.2-0.conda",
+              "inferred": false,
+              "tree": null
+            }
+          ],
+          "_assets_json": [
+            {
+              "url": "https://api.github.com/repos/x-cmd-pkgbuild/token-actuary/releases/assets/942534352"
+            }
+          ]
+        }
+      ]
+    },
+    "zhhz": {
+      "build_repo": "x-cmd-pkgbuild/zhhz",
+      "releases": [
+        {
+          "version": "0.8.4",
+          "tag": "zhhz-0.8.4",
+          "published_at": "2026-12-25T19:52:51Z",
+          "assets": [
+            {
+              "file": "linux-64-zhhz-0.8.4-0.conda",
+              "format": "conda",
+              "arch": "linux-64",
+              "sha256": "81e8969f3289c7f8973061679605319db523ba6a5414bf9ddaf989f1568e5520",
+              "size": 701951,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/linux-64-zhhz-0.8.4-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "linux-aarch64-zhhz-0.8.4-0.conda",
+              "format": "conda",
+              "arch": "linux-aarch64",
+              "sha256": "a06b36366a3468e42a6b963cf10f7ff6047e5edb76ca87a81215fa2b02c276eb",
+              "size": 684936,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/linux-aarch64-zhhz-0.8.4-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "osx-64-zhhz-0.8.4-0.conda",
+              "format": "conda",
+              "arch": "osx-64",
+              "sha256": "e514a18961b344cd03e19d8756403517d14904dce0f58fd985d717c117a5b25b",
+              "size": 664447,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/osx-64-zhhz-0.8.4-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "osx-arm64-zhhz-0.8.4-0.conda",
+              "format": "conda",
+              "arch": "osx-arm64",
+              "sha256": "9c63c7c3e19d9c43a7b1efdcb7cbf5be29e2327dc150678b774b5238933a9c5c",
+              "size": 654379,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/osx-arm64-zhhz-0.8.4-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "win-64-zhhz-0.8.4-0.conda",
+              "format": "conda",
+              "arch": "win-64",
+              "sha256": "4d682a22d65ae17465cd7b9cc78b32e61733d8aafbbe8c287b5661a1dc1c9806",
+              "size": 676564,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/win-64-zhhz-0.8.4-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "zhhz-0.8.4-1-x86_64.pkg.tar.zst",
+              "format": "pacman",
+              "arch": "x86_64",
+              "sha256": "f35e01eb903dec97843880a9894ba64f16a49a83c54036f6c653930a909214ea",
+              "size": 870354,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz-0.8.4-1-x86_64.pkg.tar.zst",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "zhhz-0.8.4-1.aarch64.rpm",
+              "format": "rpm",
+              "arch": "aarch64",
+              "sha256": "4a4c22f7b0e2b4125612126baac3e4d55447f75570e0b6fd617dcc184e529fe2",
+              "size": 673637,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz-0.8.4-1.aarch64.rpm",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "zhhz-0.8.4-1.x86_64.rpm",
+              "format": "rpm",
+              "arch": "x86_64",
+              "sha256": "944bb5abaa5c44243fa3565952b5433d66e9141524597cec74c1deb5f0c43d93",
+              "size": 694291,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz-0.8.4-1.x86_64.rpm",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "zhhz-0.8.4-r0-aarch64.apk",
+              "format": "apk",
+              "arch": "aarch64",
+              "sha256": "8d6a6d9062be91963e783d30430223801a285eddb8a9e4a7ce8a51b68128c9b9",
+              "size": 827812,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz-0.8.4-r0-aarch64.apk",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "zhhz-0.8.4-r0-x86_64.apk",
+              "format": "apk",
+              "arch": "x86_64",
+              "sha256": "cd95aeec8755d8a6668e205e7117f063649de2938cb4d1bd8f35d6f7b9d933cd",
+              "size": 845752,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz-0.8.4-r0-x86_64.apk",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "zhhz_0.8.4_amd64.deb",
+              "format": "deb",
+              "arch": "amd64",
+              "sha256": "51ce2c04b890599bbeccef3620cfdfcab81b6bfafa055a6a74d42fa2ac758a4f",
+              "size": 624840,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz_0.8.4_amd64.deb",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "zhhz_0.8.4_arm64.deb",
+              "format": "deb",
+              "arch": "arm64",
+              "sha256": "d5b22b32420f1e9b2d820028f3f9fc64ba3527de0c9a77f2d6071066ccd1d0a2",
+              "size": 590884,
+              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz_0.8.4_arm64.deb",
+              "inferred": false,
+              "tree": null
+            }
+          ],
+          "_assets_json": [
+            {
+              "url": "https://api.github.com/repos/x-cmd-pkgbuild/zhhz/releases/assets/942514101"
             }
           ]
         }
