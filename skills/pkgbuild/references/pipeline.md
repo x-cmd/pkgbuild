@@ -38,6 +38,35 @@
 
 **每天一次**（cron 或手动）。扫完 → commit `metadata/` → 各生态仓按需消费。
 
+## 第二步半：签好的包传回工厂的 release（跨 org ⇒ GitHub App）
+
+工厂造出来的包**不签名** —— 私钥只在有钥匙的生态仓的 CI 里（GitHub 的 secret
+只写不可读，**搬不动**）⇒ 签名只能在 signer 仓里做。
+
+signer 签完，把**签好的那一份**传回它的来源 release：
+
+```
+工厂的包 → 签 → <base>.x-cmd-signed.<ext> → 传回工厂 release（用 App 令牌）
+本仓的历史包 → 签 → 同样命名 → 传回本仓 release（同 org，GITHUB_TOKEN 就够）
+```
+
+跨 org 用 GitHub App（`PKG_PUBLISH_SIGNER`）：私钥签 JWT → 换 installation token。
+**自己实现，不用第三方 action**（`tools/app-token.sh`）—— 沿用各仓「零 uses」的规矩。
+
+**协议路径一个字不变**：索引里的 `location href` / `%FILENAME%` 仍是**原名**
+（`Packages/spinip-0.5.0-1.x86_64.rpm`），但文件内容是签好的那一份
+⇒ 客户端照旧按原路径取，哈希与签名都对得上。映射表指向**签好那个资产**的 URL。
+
+四个生态各自签什么（别照抄别的生态）：
+
+| 生态 | 签什么 | 要传回签好的包吗 |
+|---|---|---|
+| deb | 索引 | 不要（客户端只验索引）|
+| apk | v3 索引 | 不要（包的签名段是格式要求，不要求是我们的钥匙）|
+| rpm | **包** + repomd | 要 |
+| pacman | **包** + db | 要 |
+| conda | 不签（TTDY）| 不要 |
+
 ## 第三步：签收（生态）
 
 每个生态仓拿事实里**属于自己格式**的那些，做四件事：
