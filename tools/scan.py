@@ -155,10 +155,10 @@ def merge_artifacts(facts, org):
                 src = by_file.get(a["file"])
                 if not src:
                     continue
+                # **哈希以 release 里的为准**（客户端核对的就是那个文件）
+                # artifacts.json 记的是**没签的**构建产物 ⇒ 两者不同（签名改了字节）
                 a["format"] = src.get("format", a["format"])
                 a["arch"] = src.get("arch", a["arch"])
-                a["sha256"] = src.get("sha256")
-                a["size"] = src.get("size", a["size"])
                 a["tree"] = src.get("tree")
                 a["inferred"] = False
     return facts
