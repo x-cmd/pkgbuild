@@ -94,6 +94,10 @@ def scan_repo(repo, org):
             if fn == "artifacts.json":
                 artifacts_json.append({"url": a["url"]})
                 continue
+            # 签好的那份（<base>.x-cmd-signed.<ext>）是**推导出来的**产物，
+            # 不是工厂造的 ⇒ 不进事实（否则会被再签一遍）
+            if ".x-cmd-signed" in fn:
+                continue
             fmt, arch = guess(fn)
             if fmt is None:
                 continue
