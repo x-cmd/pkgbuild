@@ -21,6 +21,7 @@ set -eu
 APP_ID="${APP_CLIENT_ID:?缺少 APP_CLIENT_ID（App 的 client id）}"
 KEY="${APP_PRIVATE_KEY:?缺少 APP_PRIVATE_KEY（App 的私钥 PEM）}"
 REPO="${1:?用法：app-token.sh <owner/repo>}"
+MODE="${2:-token}"          # token | installation
 
 WORK="$(mktemp -d)"
 cleanup() { rm -rf "$WORK"; }
@@ -52,6 +53,20 @@ gh_api() {
 # 2) installation id
 inst=$(gh_api "https://api.github.com/repos/$REPO/installation" \
     | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+
+# 2.5) 要看安装信息（权限）就到此为止
+if [ "$MODE" = "installation" ]; then
+    gh_api "https://api.github.com/app/installations/$inst" \
+        | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+print("installation id:", d["id"])
+print("account:", d["account"]["login"])
+print("permissions:", json.dumps(d.get("permissions", {}), ensure_ascii=False))
+print("events:", d.get("events"))
+'
+    exit 0
+fi
 
 # 3) installation access token
 token=$(curl -fsSL -X POST \
