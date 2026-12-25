@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-25T12:09:12Z",
+  "packages": {
+    "spinip": {
+      "build_repo": "x-cmd-pkgbuild/spinip",
+      "releases": [
+        {
+          "version": "0.5.0",
+          "tag": "spinip-0.5.0",
+          "published_at": "2026-12-25T03:09:57Z",
+          "assets": [
+            {
+              "file": "linux-64-spinip-0.5.0-0.conda",
+              "format": "conda",
+              "arch": "linux-64",
+              "sha256": "8bc8b86e47ff5fca012626be9dd5b5f1d391d08235d3f478a8a6839529469116",
+              "size": 522490,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/linux-64-spinip-0.5.0-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "linux-aarch64-spinip-0.5.0-0.conda",
+              "format": "conda",
+              "arch": "linux-aarch64",
+              "sha256": "c0fcc3cf329d1bb893ddac8cec7e6cbb00aaa5228ad4b429f7af44de05074bb5",
+              "size": 510138,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/linux-aarch64-spinip-0.5.0-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "osx-64-spinip-0.5.0-0.conda",
+              "format": "conda",
+              "arch": "osx-64",
+              "sha256": "3dff50a799c4dc2e94448db1798fe9751f8a6671e7bffdb131f326685f427ab1",
+              "size": 462665,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/osx-64-spinip-0.5.0-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "osx-arm64-spinip-0.5.0-0.conda",
+              "format": "conda",
+              "arch": "osx-arm64",
+              "sha256": "bc6843da9b39417343712e5f1dba86bc0c77824f87a8ed38b39248c486da0fee",
+              "size": 418969,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/osx-arm64-spinip-0.5.0-0.conda",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "spinip-0.5.0-1-x86_64.pkg.tar.zst",
+              "format": "pacman",
+              "arch": "x86_64",
+              "sha256": "1b050ddc4cfa73edec0abe1715cdcb75462fda716ecee03e928dec05a34f7e77",
+              "size": 613105,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip-0.5.0-1-x86_64.pkg.tar.zst",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "spinip-0.5.0-1.aarch64.rpm",
+              "format": "rpm",
+              "arch": "aarch64",
+              "sha256": "c33795f9e7c9e69b57f59b124eaacc7f0aa84ecdeb458aa9ede0fe76738b0249",
+              "size": 513921,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip-0.5.0-1.aarch64.rpm",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "spinip-0.5.0-1.x86_64.rpm",
+              "format": "rpm",
+              "arch": "x86_64",
+              "sha256": "e5dce466f527f4a95edccdf3c84c08c0d963ef118c1fc763f62f77fdb1d36337",
+              "size": 526943,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip-0.5.0-1.x86_64.rpm",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "spinip-0.5.0-r0-aarch64.apk",
+              "format": "apk",
+              "arch": "aarch64",
+              "sha256": "c488e9a68f0de74b3fdc3ab657fc0b89aa146196d749c93db5cb9e4476b474aa",
+              "size": 585405,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip-0.5.0-r0-aarch64.apk",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "spinip-0.5.0-r0-x86_64.apk",
+              "format": "apk",
+              "arch": "x86_64",
+              "sha256": "6670583ccaa0258ff169c2f14cb3f611f4a8ff9217437150612cf9eab9828ad4",
+              "size": 610770,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip-0.5.0-r0-x86_64.apk",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "spinip_0.5.0_amd64.deb",
+              "format": "deb",
+              "arch": "amd64",
+              "sha256": "d4e34bf38fe5d4576e2a019a760d52f66009d94258f0b0f4124a629715cf0667",
+              "size": 480912,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip_0.5.0_amd64.deb",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "spinip_0.5.0_arm64.deb",
+              "format": "deb",
+              "arch": "arm64",
+              "sha256": "b6934fbdf309c579fb2b710a5eeca898847a0bfc3ff0fc0c20de040fd5b2ba4e",
+              "size": 440784,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip_0.5.0_arm64.deb",
+              "inferred": false,
+              "tree": null
+            },
+            {
+              "file": "win-64-spinip-0.5.0-0.conda",
+              "format": "conda",
+              "arch": "win-64",
+              "sha256": "166b254bd2fefac148e2036718f10cf007b3a26a21e66737c269d23c100295d9",
+              "size": 537520,
+              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/win-64-spinip-0.5.0-0.conda",
+              "inferred": false,
+              "tree": null
+            }
+          ],
+          "_assets_json": [
+            {
+              "url": "https://api.github.com/repos/x-cmd-pkgbuild/spinip/releases/assets/940426749"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

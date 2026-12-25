@@ -1,0 +1,113 @@
+# 生态仓的**唯一** workflow：按事实循环，取包 → 签 → 建索引 → 收录。
+#
+# 关键：**workflow 里没有包名**。包名由 x-cmd/pkgbuild 的事实决定 ——
+# 加一个包，这个 workflow 一行都不用改。
+#
+# 触发：schedule（每天）+ workflow_dispatch（手动补跑）。
+#       不依赖外部 dispatch：dispatch 会丢（权限/限流/改名），
+#       丢了就永远卡在那里 ⇒ 定时自跑是兜底，幂等是前提。
+#
+# 密钥：仓库级 secret X_CMD_SIGN_KEY（armored GPG 私钥）—— 私钥只在 CI 里。
+name: sign-index
+
+on:
+  schedule:
+    - cron: "17 3 * * *"        # 每天一次，避开整点
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "只处理这一个 tag（空 = 全部）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  ECO_FORMAT: rpm                # ← 填 1：格式名
+  FACTS_URL: https://raw.githubusercontent.com/x-cmd/pkgbuild/main/metadata/packages.json
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: 装工具
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq apt-utils createrepo-c gnupg
+
+      - name: 取源码（代替 actions/checkout）
+        env:
+          GIT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${GIT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: 取事实（x-cmd/pkgbuild 的汇总）
+        run: |
+          set -e
+          curl -fsSL "$FACTS_URL" -o /tmp/facts.json
+          python3 -c "import json;d=json.load(open('/tmp/facts.json'));print('包：',len(d.get('packages',{})))"
+
+      - name: 挑出属于本生态的条目
+        run: |
+          set -e
+          python3 - <<'PY' > /tmp/entries.txt
+          import json, os
+          facts = json.load(open("/tmp/facts.json"))
+          fmt = os.environ["ECO_FORMAT"]
+          only = os.environ.get("ONLY_TAG", "")
+          for pkg, p in facts.get("packages", {}).items():
+              for rel in p.get("releases", []):
+                  if only and rel.get("tag") != only:
+                      continue
+                  for a in rel.get("assets", []):
+                      if a.get("format") != fmt:
+                          continue
+                      print("\t".join([pkg, rel.get("version", ""), a["file"],
+                                       a.get("sha256") or "", a["download"]]))
+          PY
+          wc -l < /tmp/entries.txt
+          cat /tmp/entries.txt
+
+      # ↓↓↓ 生态特有：取包、签名、索引、收录 ↓↓↓
+      # 见 templates/eco-repo/README.md 的「四处必须自己填」
+      - name: 取包并核对 sha256
+        run: |
+          set -e
+          mkdir -p dist
+          while IFS=$'\t' read -r pkg version file sha url; do
+            [ -n "$file" ] || continue
+            curl -fsSL --retry 3 -o "dist/$file" "$url"
+            if [ -n "$sha" ]; then
+              echo "$sha  dist/$file" | sha256sum -c - >/dev/null || {
+                echo "sha256 不符：$file" >&2; exit 1; }
+            fi
+          done < /tmp/entries.txt
+
+      - name: 签名并建索引
+        env:
+          X_CMD_SIGN_KEY: ${{ secrets.X_CMD_SIGN_KEY }}
+        run: |
+          set -e
+          # 签包（如果这个生态的客户端验包）—— 见面 signing-layers.md
+          ./tools/sign.sh detach dist/*.sig dist/* 2>/dev/null || true
+          # 建索引（生态特有）
+          ./tools/make-index.sh dist
+          # 签 metadata（索引）
+          ./tools/sign.sh detach repodata/repomd.xml.asc repodata/repomd.xml
+
+      - name: 收录（映射表 + 索引进仓）
+        run: |
+          set -e
+          # 映射表：协议路径 → release 资产 URL（生态特有：路径怎么拼）
+          python3 tools/make_mapping.py --facts /tmp/facts.json --out packages.json
+          git config user.name "edwinjhlee"
+          git config user.email "edwin.jh.lee@gmail.com"
+          git add -A
+          git commit -m "<eco>：更新索引与映射表" || exit 0
+          git push origin HEAD:main

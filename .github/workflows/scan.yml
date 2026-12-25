@@ -1,0 +1,57 @@
+# 每天扫一遍工厂，刷新事实（metadata/packages.json）。
+#
+# 为什么是"拉"而不是"推"：生态仓自己也会定时跑（见 templates/eco-repo 的 workflow），
+# 本仓的 dispatch 只是让它更快 —— 不能只靠 dispatch（会丢：权限、限流、仓库改名）。
+# 丢了就永远卡在那里。
+#
+# 事实进仓（不是只发个 artifact）—— 生态仓要能从 raw.githubusercontent 取到它。
+name: scan
+
+on:
+  schedule:
+    - cron: "23 2 * * *"        # 每天一次
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: 取源码
+        env:
+          GIT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${GIT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: 扫
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/scan.py
+
+      - name: 事实变了就进仓
+        run: |
+          git config user.name "edwinjhlee"
+          git config user.email "edwin.jh.lee@gmail.com"
+          git add metadata/
+          git commit -m "事实：刷新扫描结果" || exit 0
+          git push origin HEAD:main
+
+      - name: 提醒生态仓（可失败：dispatch 只是加速）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          # 各生态仓的 workflow 都是 workflow_dispatch 触发；
+          # 没有权限 dispatch 也不算失败 —— 它们自己也会定时跑。
+          for eco in rpm deb apk pacman conda-pkg; do
+            gh workflow run sign-index.yml --repo "x-cmd/$eco" 2>/dev/null \
+              || echo "  跳过 $eco（dispatch 不可用；它自己会定时跑）"
+          done
