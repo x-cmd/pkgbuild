@@ -235,6 +235,12 @@ def main():
             rel_["fingerprint"] = fp
             rel_["changed"] = any(a_.get("changed") for a_ in rel_["assets"]) or not old_doc
 
+    # 合并之后**认不出格式的丢掉**（索引文件、.sig、旧 xpkg 的 tarball …）
+    # ⇒ 事实里只有"能拿来干活的资产"
+    for pkg, p_ in facts.items():
+        for rel_ in p_.get("releases", []):
+            rel_["assets"] = [a_ for a_ in rel_["assets"] if a_.get("format")]
+
     doc = {
         "schema": SCHEMA,
         "generated_at": subprocess.run(["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"],
