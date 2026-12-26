@@ -99,8 +99,8 @@ def scan_repo(repo, org):
             if ".x-cmd-signed" in fn:
                 continue
             fmt, arch = guess(fn)
-            if fmt is None:
-                continue
+            # 认不出来的**也留着**（xpkg 的 .so / .node / .duckdb_extension 认不出）
+            # ⇒ 格式与架构由工厂自己的 artifacts.json 说（merge 那一步补上）
             assets.append({
                 "file": fn,
                 "format": fmt,
@@ -208,6 +208,32 @@ def main():
                     a["sha256"] = h.hexdigest()
                 except Exception as e:
                     print(f"  ! 算不出 {pkg}/{a['file']} 的哈希：{e}", file=sys.stderr)
+
+    # 与**上一版事实**比（metadata/ 是进仓的 ⇒ git 里有历史）
+    # ⇒ 标出哪些资产的 sha256 变了；并给每个版本算一个**指纹**
+    #    （指纹 = 该版本全部资产 sha256 排序后的哈希 ⇒ 内容寻址）
+    old_doc = {}
+    if out.exists():
+        try:
+            old_doc = json.loads(out.read_text())
+        except Exception:
+            old_doc = {}
+    old_assets = {}
+    for p_ in old_doc.get("packages", {}).values():
+        for rel_ in p_.get("releases", []):
+            for a_ in rel_.get("assets", []):
+                old_assets[(rel_.get("version"), a_["file"])] = a_.get("sha256")
+    for pkg, p_ in facts.items():
+        for rel_ in p_.get("releases", []):
+            ver = rel_.get("version")
+            for a_ in rel_.get("assets", []):
+                was = old_assets.get((ver, a_["file"]))
+                a_["changed"] = bool(was and was != a_.get("sha256"))
+            fp = hashlib.sha256(
+                "\n".join(sorted(f"{a_['file']} {a_['sha256']}" for a_ in rel_["assets"]))
+                .encode()).hexdigest()
+            rel_["fingerprint"] = fp
+            rel_["changed"] = any(a_.get("changed") for a_ in rel_["assets"]) or not old_doc
 
     doc = {
         "schema": SCHEMA,
