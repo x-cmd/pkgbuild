@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T20:32:47Z",
+  "generated_at": "2026-12-26T20:37:23Z",
   "packages": {
     "fd": {
       "build_repo": "x-cmd-pkgbuild/fd",
@@ -105,68 +105,7 @@
           "version": "dev",
           "tag": "v1.0.0-dev",
           "published_at": "2026-12-21T22:39:34Z",
-          "assets": [
-            {
-              "file": "darwin.arm64.0.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "49cf5f9c23a3503312fcc9b5c1b689eab1b24709325ebf8e1c4754e8c7e143e8",
-              "size": 2926768,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v1.0.0-dev/darwin.arm64.0.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "darwin.x64.0.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "6ae8f6f757414e81cd2949039457ca0d7c7ce7c8a7b024a10232c2e5e6011ab5",
-              "size": 3297160,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v1.0.0-dev/darwin.x64.0.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "linux.arm64.0.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "3336f4b00f506ade8bf6167934bba993162a1c6cfb6ce6fa5db30ba37f4d22a8",
-              "size": 1748504,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v1.0.0-dev/linux.arm64.0.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "linux.x64.0.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "319a226484c67a3d4ab19a34ac856ac4eff723921463060ba26dbaca7eb9a53c",
-              "size": 2080228,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v1.0.0-dev/linux.x64.0.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "meta.yml",
-              "format": null,
-              "arch": null,
-              "sha256": "c4f01a6499efba52079bebb21370be2f9ed5146a7222e50e26395fc0ae46cdc9",
-              "size": 2614,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v1.0.0-dev/meta.yml",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "win.x64.0.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "06f7f1fe81e725533a830e7ed4dffa3e3c4f5c6198d622c8f420d13b1df1e903",
-              "size": 3359424,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v1.0.0-dev/win.x64.0.tar.xz",
-              "inferred": true,
-              "changed": false
-            }
-          ],
+          "assets": [],
           "_assets_json": [],
           "fingerprint": "f1ee5dc0980e6737e889c4bb51246bff2582392385a3e84d3914b5755888d673",
           "changed": false
@@ -175,68 +114,7 @@
           "version": "v0.51.1",
           "tag": "v0.51.1",
           "published_at": "2026-12-19T14:26:59Z",
-          "assets": [
-            {
-              "file": "linux-arm64.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "1ac3f182045bf15456378e1cfa1404055ee65eb30a60ea9630ae6abc652bd643",
-              "size": 1910776,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v0.51.1/linux-arm64.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "linux-x64.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "4a4c9928d6bf32a8303cc7a2dfe11aab3b987313f76df59577532c380becc873",
-              "size": 2256160,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v0.51.1/linux-x64.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "macos-arm64.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "0d62ad26eda7519d9cb12352d2074d0da8ccc64969f9d33a6fc1dfb6730e13b5",
-              "size": 2885516,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v0.51.1/macos-arm64.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "macos-x64.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "dc7bb84384c820a6185b6535b7f3532955b5f806325ea62486f560a313899171",
-              "size": 3374552,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v0.51.1/macos-x64.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "meta.yml",
-              "format": null,
-              "arch": null,
-              "sha256": "c75fcc2e17fa44d820e7dc1b9d6365892d8d9a08a66c22a99f2fbcefbd2b242c",
-              "size": 1467,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v0.51.1/meta.yml",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "windows-x64.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "97114ca4a20f173263e13839c4e3cf1adca828307025be02bd022c24ce4671c1",
-              "size": 3651156,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v0.51.1/windows-x64.tar.xz",
-              "inferred": true,
-              "changed": false
-            }
-          ],
+          "assets": [],
           "_assets_json": [],
           "fingerprint": "749349635c2c2a0aa6ddb6e95a2f75a435e279b8253919d4f13b4d4ca6823b9a",
           "changed": false
@@ -245,58 +123,7 @@
           "version": "v0.51.0",
           "tag": "v0.51.0",
           "published_at": "2026-12-19T03:30:08Z",
-          "assets": [
-            {
-              "file": "resvg-linux-arm64.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "2500b43dfbecea8511d3c6260c28b2a9201d2768c9438b1275958e2d19808820",
-              "size": 1739528,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v0.51.0/resvg-linux-arm64.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "resvg-linux-x64.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "2eec083fcb45b82378203acd3353a247d17314f42f74365f9afda2367156e0f9",
-              "size": 2046792,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v0.51.0/resvg-linux-x64.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "resvg-macos-arm64.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "72124fc740f9f09e0d604e83ef4d134c601dd47389a4bb96650160ea8233efc1",
-              "size": 2656692,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v0.51.0/resvg-macos-arm64.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "resvg-macos-x64.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "f7f392e4318a52079207ca5aab4484a870bc4b9c5cc307c6310f426d074a5e3e",
-              "size": 2980400,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v0.51.0/resvg-macos-x64.tar.xz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "resvg-windows-x64.tar.xz",
-              "format": null,
-              "arch": null,
-              "sha256": "9811c6d8ae5ac2adc43d06ab6bd24d0374711f030582b729046f66feef6de906",
-              "size": 3059636,
-              "download": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v0.51.0/resvg-windows-x64.tar.xz",
-              "inferred": true,
-              "changed": false
-            }
-          ],
+          "assets": [],
           "_assets_json": [],
           "fingerprint": "009718e937233790cffa69fb0e25e8ba469c66ce560beacffa6832c1efed8ff6",
           "changed": false
@@ -364,16 +191,6 @@
               "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip-0.5.0-1-x86_64.pkg.tar.zst",
               "inferred": false,
               "tree": null,
-              "changed": false
-            },
-            {
-              "file": "spinip-0.5.0-1-x86_64.pkg.tar.zst.sig",
-              "format": null,
-              "arch": null,
-              "sha256": "8f11d52f65392145cff9100a1f33fd1c5ccddc2680d908a8ceab21715b6971ef",
-              "size": 566,
-              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/spinip-0.5.0-1-x86_64.pkg.tar.zst.sig",
-              "inferred": true,
               "changed": false
             },
             {
@@ -452,46 +269,6 @@
               "inferred": false,
               "tree": null,
               "changed": false
-            },
-            {
-              "file": "x-cmd.db",
-              "format": null,
-              "arch": null,
-              "sha256": "d1631d503da486859247d03cfeabe02987982fa170f2caa34eeb7731dbff68c1",
-              "size": 382,
-              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/x-cmd.db",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "x-cmd.db.tar.gz",
-              "format": null,
-              "arch": null,
-              "sha256": "d1631d503da486859247d03cfeabe02987982fa170f2caa34eeb7731dbff68c1",
-              "size": 382,
-              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/x-cmd.db.tar.gz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "x-cmd.files",
-              "format": null,
-              "arch": null,
-              "sha256": "40f52d3ce5409f8b8e168b502cff143d8a8616c18fc918171b6717fe411ddb1e",
-              "size": 426,
-              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/x-cmd.files",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "x-cmd.files.tar.gz",
-              "format": null,
-              "arch": null,
-              "sha256": "40f52d3ce5409f8b8e168b502cff143d8a8616c18fc918171b6717fe411ddb1e",
-              "size": 426,
-              "download": "https://github.com/x-cmd-pkgbuild/spinip/releases/download/spinip-0.5.0/x-cmd.files.tar.gz",
-              "inferred": true,
-              "changed": false
             }
           ],
           "_assets_json": [
@@ -568,16 +345,6 @@
               "changed": false
             },
             {
-              "file": "token-actuary-0.1.2-1-x86_64.pkg.tar.zst.sig",
-              "format": null,
-              "arch": null,
-              "sha256": "84aed917cb3cdee2b09731abf0899827b1070fdbff63faed28f10ec17f201820",
-              "size": 566,
-              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary-0.1.2-1-x86_64.pkg.tar.zst.sig",
-              "inferred": true,
-              "changed": false
-            },
-            {
               "file": "token-actuary-0.1.2-1.aarch64.rpm",
               "format": "rpm",
               "arch": "aarch64",
@@ -619,26 +386,6 @@
               "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary-0.1.2-r0-x86_64.apk",
               "inferred": false,
               "tree": null,
-              "changed": false
-            },
-            {
-              "file": "token-actuary.db.tar.gz",
-              "format": null,
-              "arch": null,
-              "sha256": "dd87de541bbb090de9fb33018bd962d14d9a44eb7699fea83f4ad4407019654b",
-              "size": 390,
-              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary.db.tar.gz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "token-actuary.files.tar.gz",
-              "format": null,
-              "arch": null,
-              "sha256": "8b29b927b23c5e300e2ea75f4b922806d435e6055b85ef22869ede581df69bae",
-              "size": 435,
-              "download": "https://github.com/x-cmd-pkgbuild/token-actuary/releases/download/token-actuary-0.1.2/token-actuary.files.tar.gz",
-              "inferred": true,
               "changed": false
             },
             {
@@ -771,16 +518,6 @@
               "changed": false
             },
             {
-              "file": "zhhz-0.8.4-1-x86_64.pkg.tar.zst.sig",
-              "format": null,
-              "arch": null,
-              "sha256": "2102aff5ad5ea48259c61315dc6d5c5e25eac10cca9da3eb6e969156ed77549d",
-              "size": 566,
-              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz-0.8.4-1-x86_64.pkg.tar.zst.sig",
-              "inferred": true,
-              "changed": false
-            },
-            {
               "file": "zhhz-0.8.4-1.aarch64.rpm",
               "format": "rpm",
               "arch": "aarch64",
@@ -822,26 +559,6 @@
               "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz-0.8.4-r0-x86_64.apk",
               "inferred": false,
               "tree": null,
-              "changed": false
-            },
-            {
-              "file": "zhhz.db.tar.gz",
-              "format": null,
-              "arch": null,
-              "sha256": "947a3ae69a09137e43f843d8c8f2b89d9780adfc37354d440ed4754a5cbd165e",
-              "size": 380,
-              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz.db.tar.gz",
-              "inferred": true,
-              "changed": false
-            },
-            {
-              "file": "zhhz.files.tar.gz",
-              "format": null,
-              "arch": null,
-              "sha256": "18929288bd2a244c3608320e6e0eedc34f6fae7062158a8fe3ab155cb1be3531",
-              "size": 424,
-              "download": "https://github.com/x-cmd-pkgbuild/zhhz/releases/download/zhhz-0.8.4/zhhz.files.tar.gz",
-              "inferred": true,
               "changed": false
             },
             {
