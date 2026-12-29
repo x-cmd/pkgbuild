@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T09:56:09Z",
+  "generated_at": "2026-12-29T09:43:40Z",
   "packages": {
     "fd": {
       "build_repo": "x-cmd-pkgbuild/fd",
@@ -276,7 +276,7 @@
               "url": "https://api.github.com/repos/x-cmd-pkgbuild/spinip/releases/assets/942926790"
             }
           ],
-          "fingerprint": "f04239c8be5f5295e69663e60943a919e68686cad4cdc3a702b8bb30815b4e9b",
+          "fingerprint": "7fbeca51d3eb8007a72865c24c918f2702576c2a417ebdab7b60c60909fb10bf",
           "changed": false
         }
       ]
@@ -438,7 +438,7 @@
               "url": "https://api.github.com/repos/x-cmd-pkgbuild/token-actuary/releases/assets/942862944"
             }
           ],
-          "fingerprint": "387471a1ab972d4ab010c08539eae97c71f1450287af60eb2f9efa7047eb60d1",
+          "fingerprint": "73bcc366b87aa7dd66c3bf33a708b60dcc7cd3eb3c19f1693d9e769c6e2103a7",
           "changed": false
         }
       ]
@@ -589,7 +589,7 @@
               "url": "https://api.github.com/repos/x-cmd-pkgbuild/zhhz/releases/assets/942868321"
             }
           ],
-          "fingerprint": "41d4bcc20dc7acf27ec25273105014fa519bfb907ffe6f020976a7a97b80dcae",
+          "fingerprint": "c9c221560d1063a29dabfe5fc080dc3539cdb660ef8f8044b9bc93a94fd3251c",
           "changed": false
         }
       ]
